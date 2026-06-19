@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://servogeresi.github.io/cnindex-i-game-com-cn/sitemap.xml

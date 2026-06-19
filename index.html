@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱游戏 · 知识库 · 指南与索引</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f7f9fc;
+            font-family: system-ui, -apple-system, 'Inter', 'Helvetica Neue', 'Segoe UI', Roboto, sans-serif;
+            color: #1c1f2b;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .wrapper {
+            max-width: 720px;
+            width: 100%;
+        }
+
+        /* ---------- 窄正文 / 留白 ---------- */
+        h1, h2, h3, p, ul, ol, .card, .hint-box, .faq-item, .info-line, .divider {
+            margin-bottom: 1.2rem;
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin-top: 0.4rem;
+            margin-bottom: 0.6rem;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 550;
+            border-bottom: 1px solid #dde3ed;
+            padding-bottom: 0.4rem;
+            margin-top: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 540;
+            margin-top: 1.6rem;
+            margin-bottom: 0.4rem;
+        }
+
+        p {
+            font-size: 0.96rem;
+            color: #2c3242;
+        }
+
+        a {
+            color: #1c4e80;
+            text-decoration: none;
+            border-bottom: 1px solid #b0c8e0;
+            transition: border-color 0.15s, color 0.15s;
+        }
+
+        a:hover {
+            color: #0a3050;
+            border-bottom-color: #1c4e80;
+        }
+
+        .subhead {
+            font-size: 0.95rem;
+            color: #55657b;
+            margin-top: -0.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 2rem 0 1.6rem;
+        }
+
+        /* ---------- 卡片 / 提示区 ---------- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.4rem 0 1.8rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 1rem 1.1rem 1.2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 2px 6px rgba(0,0,0,0.02);
+            border: 1px solid #eef2f6;
+            transition: box-shadow 0.12s;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(28, 79, 128, 0.06);
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            margin-top: 0;
+            margin-bottom: 0.3rem;
+        }
+
+        .card p {
+            font-size: 0.88rem;
+            margin-bottom: 0;
+            color: #3d465b;
+        }
+
+        .hint-box {
+            background: #f0f4fa;
+            border-left: 4px solid #386a9b;
+            padding: 0.9rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .hint-box p {
+            margin-bottom: 0.2rem;
+            font-size: 0.92rem;
+        }
+
+        .hint-box strong {
+            color: #1c3f61;
+        }
+
+        /* ---------- FAQ 摘要 ---------- */
+        .faq-item {
+            padding: 0.6rem 0;
+            border-bottom: 1px dashed #dce3ec;
+        }
+
+        .faq-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 550;
+            font-size: 0.95rem;
+            color: #16283b;
+        }
+
+        .faq-a {
+            font-size: 0.9rem;
+            color: #3c4a62;
+            margin-top: 0.15rem;
+        }
+
+        .info-line {
+            background: #ffffff;
+            border-radius: 6px;
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+            border: 1px solid #e9edf4;
+            display: flex;
+            align-items: baseline;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .info-line span.label {
+            font-weight: 500;
+            color: #2c405b;
+            min-width: 4.2rem;
+        }
+
+        /* ---------- 响应式 ---------- */
+        @media (max-width: 540px) {
+            body {
+                padding: 1.5rem 1rem 3rem;
+            }
+
+            h1 {
+                font-size: 1.7rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+
+            .card {
+                padding: 0.9rem 1rem;
+            }
+
+            .hint-box {
+                padding: 0.7rem 1rem;
+            }
+
+            .info-line {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.2rem;
+            }
+        }
+
+        /* tiny fix */
+        .inline-code {
+            background: #edf1f7;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'SF Mono', 'Menlo', monospace;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+
+        <!-- hero 简洁 -->
+        <h1>📚 爱游戏 · 知识索引</h1>
+        <p class="subhead">简明指南 · 访问提醒 · 相关信息</p>
+
+        <p>
+            <a href="https://cnindex-i-game.com.cn">爱游戏</a> 作为游戏信息聚合与索引平台，收录了大量作品资料、版本动态与社区参考。以下内容帮助新使用者快速了解其结构、使用边界与常见疑问。
+        </p>
+
+        <!-- 说明区 · 二维卡片 -->
+        <h2>📋 站点说明</h2>
+        <div class="card-grid">
+            <div class="card">
+                <h3>📁 资料目录</h3>
+                <p>按游戏名称、系列、发行年份、平台等多维度归拢。每个条目包含简介、截图引用、基本参数。</p>
+            </div>
+            <div class="card">
+                <h3>🔍 检索方式</h3>
+                <p>支持关键词搜索与分类筛选；专题页面将关联作品统一展示，便于横向比较。</p>
+            </div>
+            <div class="card">
+                <h3>🔄 更新动态</h3>
+                <p>版本记录、补丁说明、活动通知会在板块内汇总；历史变更可追溯。</p>
+            </div>
+            <div class="card">
+                <h3>🧩 参考链接</h3>
+                <p>部分条目附带外部资料库或讨论区地址，供进一步查阅。</p>
+            </div>
+        </div>
+
+        <!-- 提示区 -->
+        <h2>⚠️ 访问提醒</h2>
+        <div class="hint-box">
+            <p><strong>建议使用现代浏览器</strong>（Chrome / Firefox / Edge 最新版）以获得完整排版与交互效果。</p>
+            <p>部分归档页采用表格或列表视图，窄屏设备下会自动折叠为卡片堆叠，信息层级不变。</p>
+            <p>如遇到链接失效或数据异常，可通过站内反馈入口提交。</p>
+        </div>
+
+        <!-- 相关信息区 + FAQ 摘要 -->
+        <h2>🔎 相关信息</h2>
+
+        <div class="info-line">
+            <span class="label">资源类型</span> 游戏条目 · 系列索引 · 更新日志 · 社区参考
+        </div>
+        <div class="info-line">
+            <span class="label">内容来源</span> 公开资料整合 + 用户贡献摘要，不包含破解、私服或侵权链接
+        </div>
+        <div class="info-line">
+            <span class="label">使用建议</span> 适合查询基本信息、回顾作品背景、获取版本概况；深度评测请参阅专门站点
+        </div>
+
+        <h3>❓ 常见疑问（摘要）</h3>
+
+        <div class="faq-item">
+            <div class="faq-q">是否需要注册才能浏览？</div>
+            <div class="faq-a">绝大多数目录页与详情页对访客开放，无需注册。部分功能（收藏、评论）可能需要登录。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">收录范围包括哪些平台？</div>
+            <div class="faq-a">PC、主机、掌机、移动端均有覆盖，以中文区常见作品为主，兼顾部分海外作品。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">条目信息多久更新一次？</div>
+            <div class="faq-a">大型版本或新作发布后通常 1–3 天内补充。长期未变动的经典作品条目偶尔进行勘误。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">能否直接下载游戏文件？</div>
+            <div class="faq-a">不提供任何形式的游戏文件下载。页面仅包含信息索引，请通过正规渠道获取游戏。</div>
+        </div>
+
+        <!-- 一个句子自然嵌入链接（第二个 a 标签） -->
+        <p style="margin-top: 1.8rem; font-size: 0.92rem;">
+            如果你正在查找某款游戏的版本沿革或基础参数，可以尝试先在 <a href="https://cnindex-i-game.com.cn">爱游戏</a> 的搜索框中输入名称，再结合筛选缩小范围。
+        </p>
+
+        <div class="divider"></div>
+
+        <p style="font-size: 0.8rem; color: #70809a;">
+            本页仅为基础索引介绍，内容保持客观与克制。具体数据以实际站点展示为准。
+        </p>
+
+    </div>
+</body>
+</html>
