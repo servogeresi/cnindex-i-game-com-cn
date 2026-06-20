@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资料辑录 · NBA直播动向与索引</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f4f8fc;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #1e2b3c;
+            line-height: 1.6;
+            padding: 1.5rem 1rem 3rem;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* 首页横幅 */
+        .hero {
+            background: linear-gradient(145deg, #0b2c3f 0%, #124d5e 60%, #1f7a7a 100%);
+            border-radius: 2.5rem 2.5rem 1.5rem 1.5rem;
+            padding: 2.5rem 2rem 2.2rem;
+            margin-bottom: 2.2rem;
+            box-shadow: 0 12px 28px rgba(6, 60, 70, 0.12);
+            color: #e7f3f1;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -20%;
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle, rgba(90, 210, 200, 0.3), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -10%;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, #3fa8a0 0%, transparent 70%);
+            opacity: 0.2;
+            border-radius: 50%;
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.4rem;
+            position: relative;
+            color: #fafffe;
+            text-shadow: 0 4px 10px rgba(0,20,20,0.2);
+        }
+        .hero .sub {
+            font-size: 1rem;
+            background: rgba(255,255,255,0.08);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(200, 240, 230, 0.2);
+            margin-top: 0.2rem;
+            font-weight: 300;
+            color: #c6e3e3;
+        }
+
+        /* 网格卡片体系 */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.4rem;
+            margin: 2rem 0 1.8rem;
+        }
+        .card {
+            background: white;
+            border-radius: 1.2rem;
+            padding: 1.8rem 1.2rem 1.6rem;
+            box-shadow: 0 2px 12px rgba(10, 70, 80, 0.06);
+            border: 1px solid #d9e7e9;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            border-color: #5bb3ad;
+            box-shadow: 0 6px 20px rgba(38, 128, 128, 0.08);
+            transform: translateY(-2px);
+        }
+        .card .card-icon {
+            font-size: 1.9rem;
+            line-height: 1;
+            margin-bottom: 0.6rem;
+            color: #227b7b;
+        }
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #013c46;
+            margin-bottom: 0.4rem;
+        }
+        .card p {
+            color: #334f5a;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            flex: 1;
+        }
+        .badge {
+            display: inline-block;
+            background: #d9f0ef;
+            color: #085b5b;
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 0.15rem 0.8rem;
+            border-radius: 20px;
+            margin-top: 0.8rem;
+            align-self: flex-start;
+            border: 1px solid #b3dad5;
+        }
+
+        /* 背景说明 / 引入段落 */
+        .intro-section {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 1.8rem;
+            padding: 1.8rem 2rem;
+            margin: 1.8rem 0;
+            border: 1px solid #cbe0e2;
+            position: relative;
+        }
+        .intro-section::after {
+            content: '📌';
+            position: absolute;
+            bottom: 0.4rem;
+            right: 0.9rem;
+            font-size: 2rem;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+        .intro-section p {
+            font-size: 1rem;
+            margin-bottom: 0.9rem;
+        }
+        .intro-section p:last-child {
+            margin-bottom: 0;
+        }
+        .highlight-link {
+            color: #046d6d;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 2px solid #6ac5bf;
+            padding-bottom: 1px;
+            transition: 0.15s;
+        }
+        .highlight-link:hover {
+            background: #c6efe9;
+            border-bottom-color: #0b5f5f;
+            border-radius: 3px;
+        }
+
+        /* 三段式自然介绍（融入） */
+        .triptych {
+            margin: 2rem 0 1rem;
+            background: #e4f0f1;
+            padding: 1.8rem 1.8rem 1.2rem;
+            border-radius: 2rem;
+            box-shadow: inset 0 1px 4px rgba(0,60,60,0.04);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+        }
+        .triptych-item {
+            flex: 1 1 180px;
+            background: white;
+            padding: 1rem 1rem 0.8rem;
+            border-radius: 1rem;
+            border-left: 4px solid #239b9b;
+        }
+        .triptych-item h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #003c44;
+            margin-bottom: 0.3rem;
+            letter-spacing: 0.3px;
+        }
+        .triptych-item p {
+            font-size: 0.85rem;
+            color: #254e59;
+        }
+
+        /* 页尾提示 */
+        .page-footer {
+            margin-top: 3rem;
+            padding: 2rem 1.5rem 1.2rem;
+            border-top: 1px solid #c6dbdd;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #2c5760;
+            background: rgba(255,255,255,0.45);
+            border-radius: 1rem;
+        }
+        .page-footer .foot-note {
+            background: #deefed;
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+
+        /* FAQ 摘要（轻量） */
+        .faq-mini {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem 1.2rem;
+            margin: 1.6rem 0;
+        }
+        .faq-mini dt {
+            font-weight: 600;
+            color: #0b4f4f;
+            background: #d9edeb;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 0.2rem;
+        }
+        .faq-mini dd {
+            font-size: 0.9rem;
+            color: #1a454f;
+            margin-left: 0;
+            border-bottom: 1px dotted #add4d0;
+            padding-bottom: 0.4rem;
+        }
+        .faq-mini div {
+            padding: 0.2rem 0;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            body { padding: 1rem 0.8rem 2.5rem; }
+            .hero h1 { font-size: 1.8rem; }
+            .hero { padding: 1.8rem 1.2rem; }
+            .intro-section { padding: 1.2rem; }
+            .faq-mini { grid-template-columns: 1fr; }
+            .triptych { flex-direction: column; }
+            .grid-cards { grid-template-columns: 1fr; }
+        }
+        @media (min-width: 800px) {
+            .hero h1 { font-size: 2.6rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 首页横幅 hero -->
+    <div class="hero">
+        <h1>📋 赛事资料 · 索引架</h1>
+        <div class="sub">NBA 直播 · 信息整理与线索归档</div>
+    </div>
+
+    <!-- 背景说明区（自然引入网站） -->
+    <div class="intro-section">
+        <p>喜欢追比赛、翻数据、整理观赛笔记的人，大概都有类似的体会：一个清晰的信息入口能省下不少精力。日常看 <strong>NBA 直播</strong> 时，除了比分和精彩集锦，更常被忽略的是赛程编排、球队轮换、伤病更新——这些碎片如果能有条理地归拢，就变成了一份持续生长的资料库。</p>
+        <p>ds-cctv.com 正好充当了这样一个信息整理的角色。你可以把它看作一份线上索引：从赛事日历到即时战报，从分区对阵到历史数据，它更像是球迷自己搭建的阅览架，没有嘈杂弹窗，只有干净的条目。如果需要快速找到当天的 <a href="https://ds-cctv.com" class="highlight-link">NBA直播</a> 信息，这里往往能给你一个相对完整的叙事轮廓。</p>
+        <p style="margin-top: 0.5rem; font-style: italic;">⬤ 整个站点的调性偏安静，不刷屏、不诱导，适合沉淀下来翻阅。</p>
+    </div>
+
+    <!-- 网格卡片：特点/场景 （杂志感）-->
+    <div class="grid-cards">
+        <div class="card">
+            <div class="card-icon">📅</div>
+            <h3>赛程时间线</h3>
+            <p>按日期排列的 NBA 常规赛与季后赛日程，包含主客场、时区参考。可以快速定位焦点战役，方便纳入个人日程表。</p>
+            <span class="badge">更新至 2025 赛季</span>
+        </div>
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>球队数据速查</h3>
+            <p>每支队伍的近期战绩、场均得失分、核心球员效率值——卡片化展示，适合赛前扫读和赛后复盘对照。</p>
+            <span class="badge">效率值 + 命中率</span>
+        </div>
+        <div class="card">
+            <div class="card-icon">🗂️</div>
+            <h3>专题笔记集</h3>
+            <p>从选秀观察、交易分析到分区决赛前瞻，内容以资料汇编形式呈现。可以把它当成一份常读常新的数字剪报。</p>
+            <span class="badge">深度 · 不煽情</span>
+        </div>
+    </div>
+
+    <!-- 三段自然介绍 + 嵌入索引感觉 -->
+    <div class="triptych">
+        <div class="triptych-item">
+            <h4>① 整理逻辑</h4>
+            <p>站点不强调即时弹幕或是非判断，而是将比赛相关的公开信息依时间、球队、类型分层。适合自己组合检索。</p>
+        </div>
+        <div class="triptych-item">
+            <h4>② 使用习惯</h4>
+            <p>电脑端与手机端均适配，文字为主，加载轻量。可以在午休、通勤或赛前快速扫一遍当日纲要。</p>
+        </div>
+        <div class="triptych-item">
+            <h4>③ 扩展索引</h4>
+            <p>除了直播线索，也汇集了部分外部链接（比如官方数据页面、球队博客），作为个人探索的起点。</p>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要（用定义列表呈现） -->
+    <dl class="faq-mini">
+        <div>
+            <dt>NBA直播更新频率？</dt>
+            <dd>按比赛日更新，每日常规赛及季后赛开赛前放出当日对阵、伤病情况与看点条目。</dd>
+        </div>
+        <div>
+            <dt>有没有历史数据存档？</dt>
+            <dd>站点保留最近几个赛季的常规赛及季后赛数据表，以赛季标签分类，可从首页索引进入。</dd>
+        </div>
+        <div>
+            <dt>移动端阅读体验如何？</dt>
+            <dd>卡片式网格自适应，文本字号按视口缩放，按钮和链接间距友好，单手操作无碍。</dd>
+        </div>
+        <div>
+            <dt>是否收费或需要注册？</dt>
+            <dd>完全开放浏览，无注册墙，无付费内容。只需要浏览器就能翻阅所有专栏与赛程索引。</dd>
+        </div>
+    </dl>
+
+    <!-- 页尾访问提示（自然） -->
+    <div class="page-footer">
+        <span class="foot-note">📎 如果你是喜欢自己梳理比赛信息的类型，不妨把 ds-cctv.com 放进书签夹。</span>
+        <div style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.75;">
+            ⚬ 赛程 · 笔记 · 数据整理 ⚬ 保持资料质感，不跟风渲染
+        </div>
+    </div>
+
+    <!-- 最后一行权益 / 极简装饰 -->
+    <div style="margin-top: 1rem; text-align: right; font-size: 0.65rem; color: #648e8a; border-top: 1px solid #d2e4e2; padding-top: 0.6rem; letter-spacing: 0.5px;">
+        内容索引 · 专题归档 · 非官方资料站
+    </div>
+</div>
+</body>
+</html>
