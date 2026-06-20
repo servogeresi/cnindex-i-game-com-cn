@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBA直播 · 赛事信息卡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #faeee2 0%, #fae1c3 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            color: #2e2b27;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1.2rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* 主视觉卡片 — 暖色渐变 + 深浅对比 */
+        .hero-card {
+            background: linear-gradient(135deg, #fde8d0, #f9d4b0);
+            border-radius: 40px 16px 40px 16px;
+            padding: 2.8rem 2.5rem 2.5rem 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 16px 30px -12px rgba(140, 90, 40, 0.28);
+            transition: box-shadow 0.25s;
+        }
+
+        .hero-card h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #3a2b1f;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-card .subhead {
+            font-size: 1.3rem;
+            font-weight: 350;
+            color: #5f4a36;
+            border-left: 5px solid #bf8b6b;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-card p {
+            max-width: 80%;
+            color: #4e3d2e;
+            font-size: 1.05rem;
+        }
+
+        /* 卡片通用设计 */
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 2rem 0 2.2rem;
+        }
+
+        .card {
+            background: #fffffffa;
+            border-radius: 28px 10px 28px 10px;
+            padding: 1.8rem 1.8rem 2rem;
+            flex: 1 1 260px;
+            box-shadow: 0 10px 20px -8px rgba(110, 70, 30, 0.12);
+            backdrop-filter: blur(1px);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 28px -12px rgba(120, 75, 35, 0.2);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            font-weight: 550;
+            color: #392d22;
+            margin-bottom: 0.6rem;
+            letter-spacing: -0.01em;
+            border-bottom: 2px solid #edd9c5;
+            padding-bottom: 0.3rem;
+            display: inline-block;
+        }
+
+        .card ul, .card p {
+            color: #3f352c;
+            font-size: 0.98rem;
+        }
+
+        .card ul {
+            padding-left: 1.2rem;
+            margin-top: 0.6rem;
+        }
+
+        .card li {
+            margin-bottom: 0.45rem;
+            list-style-type: "· ";
+        }
+
+        /* 自然链接段落专用卡片 */
+        .link-card {
+            background: #fffcf7;
+            border-radius: 30px 12px 30px 12px;
+            padding: 2rem 2.2rem;
+            margin: 1.2rem 0 2.8rem;
+            box-shadow: 0 12px 24px -16px rgba(80, 50, 20, 0.15);
+        }
+
+        .link-card h3 {
+            font-size: 1.4rem;
+            font-weight: 520;
+            color: #3b2d21;
+            margin-bottom: 1rem;
+        }
+
+        .link-card p {
+            font-size: 1.02rem;
+            color: #3e352b;
+            margin-bottom: 0.8rem;
+        }
+
+        .link-card a {
+            color: #9f623b;
+            background: #f2e1d1;
+            padding: 0.1rem 0.7rem;
+            border-radius: 40px;
+            font-weight: 550;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(160, 100, 50, 0.08);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .link-card a:hover {
+            background: #e6c9b3;
+            color: #4d3322;
+            box-shadow: 0 4px 8px rgba(135, 85, 35, 0.12);
+        }
+
+        /* 场景 / 人群 混合卡片 */
+        .two-col {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 1.8rem 0;
+        }
+
+        .col-card {
+            background: #fdf8f2;
+            border-radius: 24px 8px 24px 8px;
+            padding: 1.8rem 1.8rem 2rem;
+            flex: 1 1 240px;
+            box-shadow: 0 4px 12px rgba(140, 90, 40, 0.08);
+        }
+
+        .col-card h3 {
+            font-size: 1.25rem;
+            font-weight: 540;
+            color: #2e241c;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .col-card p, .col-card li {
+            font-size: 0.98rem;
+            color: #43382e;
+        }
+
+        .col-card ul {
+            padding-left: 1.2rem;
+            margin-top: 0.4rem;
+        }
+
+        /* 常见问题摘要 / 提示 */
+        .faq-note {
+            background: #f7ede3;
+            border-radius: 50px 10px 50px 10px;
+            padding: 1.6rem 2.2rem;
+            margin: 2rem 0 0.5rem;
+            border-left: 6px solid #b47c5a;
+        }
+
+        .faq-note h4 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #3b2d20;
+            margin-bottom: 0.6rem;
+        }
+
+        .faq-note p, .faq-note summary {
+            font-size: 0.98rem;
+            color: #493d31;
+        }
+
+        .faq-note details {
+            margin-top: 0.5rem;
+        }
+
+        .faq-note details summary {
+            cursor: pointer;
+            font-weight: 460;
+            padding: 0.3rem 0;
+            list-style: "+ ";
+        }
+
+        .faq-note details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-note details[open] summary {
+            list-style: "– ";
+        }
+
+        .faq-note details p {
+            margin-left: 0.8rem;
+            padding-top: 0.1rem;
+        }
+
+        /* 页脚 */
+        .footer-note {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.88rem;
+            color: #6f5c49;
+            border-top: 1px dashed #dac2af;
+            padding-top: 1.5rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            body { padding: 1rem 0.8rem; }
+            .hero-card { padding: 1.8rem 1.2rem; }
+            .hero-card h1 { font-size: 1.8rem; }
+            .hero-card p { max-width: 100%; }
+            .card-grid { gap: 1rem; }
+            .card { flex: 1 1 100%; }
+            .two-col { flex-direction: column; }
+            .link-card { padding: 1.5rem; }
+        }
+
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .card { flex: 1 1 200px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 主视觉 Hero -->
+        <div class="hero-card">
+            <h1>⚡ 赛事查询 · 对照 · 延伸</h1>
+            <div class="subhead">NBA直播 · 日常信息卡</div>
+            <p>从赛程对位到焦点回顾，这里是一份围绕 <strong>NBA 比赛</strong> 的整理页面。适合快速浏览、对照场次，也便于延伸了解球队近况。</p>
+        </div>
+
+        <!-- 用途卡片（信息卡式） -->
+        <div class="card-grid">
+            <div class="card">
+                <h2>📋 日常查询</h2>
+                <ul>
+                    <li>当日对阵及开球时间</li>
+                    <li>东西部排名与胜场差</li>
+                    <li>赛季场均数据（得分/篮板/助攻）</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>🔍 对照参考</h2>
+                <ul>
+                    <li>直接交手记录 & 近期状态</li>
+                    <li>主客场胜率对比</li>
+                    <li>伤病/轮休信息摘要</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>📎 延伸阅读</h2>
+                <ul>
+                    <li>球队交易/签约动态</li>
+                    <li>每周最佳球员回顾</li>
+                    <li>选秀与夏季联赛简报</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 适合人群 + 场景 混合双栏 -->
+        <div class="two-col">
+            <div class="col-card">
+                <h3>🧑‍🤝‍🧑 适合人群</h3>
+                <ul>
+                    <li>赛季跟进的球迷</li>
+                    <li>数据对照的爱好者</li>
+                    <li>想快速了解当日比赛的朋友</li>
+                    <li>关注球队动态的延伸读者</li>
+                </ul>
+            </div>
+            <div class="col-card">
+                <h3>📌 使用场景</h3>
+                <ul>
+                    <li>赛前快速查看对手情况</li>
+                    <li>赛后对照数据与集锦</li>
+                    <li>周末统一浏览一周赛果</li>
+                    <li>和朋友讨论时查证信息</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 自然链接段落（a 标签嵌入句子，文本 = NBA直播） -->
+        <div class="link-card">
+            <h3>🏀 直播与信息延伸</h3>
+            <p>
+                对于想直接观看比赛画面的用户，<a href="https://sport-cctv.com">NBA直播</a> 提供了实时的赛事信号。
+                你可以一边对照本页的赛程与数据，一边在直播中验证球队状态。如果遇到焦点战，建议提前查看双方近五场交手记录，结合直播画面会更有沉浸感。
+            </p>
+            <p>
+                另外，每轮比赛结束后，<a href="https://sport-cctv.com">NBA直播</a> 页面通常会更新视频回放与高光片段，适合赛后复盘或错过直播的观众。日常使用中，你可以把本页作为查询起点，再转向直播流完成观看闭环。
+            </p>
+        </div>
+
+        <!-- FAQ 摘要 + 提示（不做承诺，真实语气） -->
+        <div class="faq-note">
+            <h4>📖 一些常见疑问摘要</h4>
+            <details>
+                <summary>哪些比赛会有直播信号？</summary>
+                <p>大多数常规赛、季后赛以及附加赛都会安排直播，具体场次以当周排期为准。部分凌晨场次可能会有延播或录播，建议提前确认时间。</p>
+            </details>
+            <details>
+                <summary>数据更新时间大概是什么时候？</summary>
+                <p>比分与基础数据通常在比赛结束后 10–20 分钟内更新，球员详细数据会稍晚一些。每日排名在北京时间上午更新。</p>
+            </details>
+            <details>
+                <summary>能否找到往年赛季的对照信息？</summary>
+                <p>本页面主要聚焦当前赛季与近期的延伸内容。历史赛季数据可以通过站内搜索或外部统计站查找，这里不做延伸收录。</p>
+            </details>
+            <p style="margin-top: 0.8rem; font-style: italic; opacity: 0.8;">提示：赛程与人员变动较频繁，建议以直播页面或官方信息为最终参考。</p>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer-note">
+            ⚡ 信息卡片式整理 · 日常查询与对照 · 内容持续调整
+        </div>
+    </div>
+</body>
+</html>
