@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>德扑指南 – 识别与了解德州扑克游戏</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ececec;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #2d2d2d;
+            line-height: 1.65;
+            padding: 2.5rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .page {
+            max-width: 960px;
+            width: 100%;
+        }
+
+        /* 卡片系统 */
+        .card {
+            background: #fafafa;
+            border: 1px solid #d6d6d6;
+            border-radius: 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.03);
+            padding: 2rem 1.8rem;
+            margin-bottom: 2rem;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .hero {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: #f7f7f7;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #4b5563;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 450;
+            margin-bottom: 1.2rem;
+            color: #1f2937;
+            border-bottom: 1px solid #d1d5db;
+            padding-bottom: 0.4rem;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            font-weight: 500;
+            margin: 1.2rem 0 0.5rem 0;
+            color: #2d3748;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.4rem;
+            margin: 1.2rem 0 0.5rem;
+        }
+
+        .highlight-item {
+            background: #f1f3f5;
+            border-radius: 14px;
+            padding: 1.2rem 1.1rem;
+            border: 1px solid #dcdcdc;
+        }
+
+        .highlight-item strong {
+            display: block;
+            font-weight: 550;
+            color: #1f3a47;
+            margin-bottom: 0.3rem;
+        }
+
+        .tiny-faq {
+            margin-top: 1rem;
+        }
+
+        .faq-q {
+            font-weight: 500;
+            margin: 0.8rem 0 0.2rem 0;
+            color: #1e2d3d;
+        }
+
+        .faq-a {
+            color: #3b4a5a;
+            padding-left: 0.8rem;
+            border-left: 3px solid #bcc6d0;
+            margin-bottom: 0.8rem;
+        }
+
+        .inline-link {
+            color: #236b8e;
+            text-decoration: none;
+            border-bottom: 1px dotted #7f9eb3;
+            font-weight: 450;
+        }
+
+        .inline-link:hover {
+            color: #124a66;
+            border-bottom-style: solid;
+        }
+
+        .note-box {
+            background: #e9edf1;
+            border-left: 4px solid #8fa9be;
+            padding: 1.2rem 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .note-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .disclaimer {
+            font-size: 0.9rem;
+            color: #5e6c7a;
+            background: #edeef0;
+            padding: 1.2rem 1.5rem;
+            border-radius: 14px;
+            border: 1px solid #d3d7db;
+        }
+
+        .footer-note {
+            margin-top: 0.6rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6f7d8a;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1.5rem 0.8rem;
+            }
+
+            .card {
+                padding: 1.4rem 1.2rem;
+                border-radius: 14px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .highlight-grid {
+                grid-template-columns: 1fr;
+                gap: 0.9rem;
+            }
+
+            .hero {
+                padding: 2rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <!-- 主视觉 / 摘要 -->
+        <div class="card hero">
+            <h1>德州扑克 · 识别与理解</h1>
+            <p>一个聚焦于规则、策略与决策思维的资源页面，帮助玩家快速判断平台定位与内容价值。</p>
+        </div>
+
+        <!-- 用途说明 + 亮点卡片 -->
+        <div class="card">
+            <h2>网站核心用途</h2>
+            <p>
+                当你第一次访问 <strong>portal-dezhou.com</strong>，最直接的目标是弄清楚：<br>
+                这里提供什么样的内容？是否值得花时间深入了解？该页面以知识整理和工具指引为主线，围绕
+                <a href="https://portal-dezhou.com" class="inline-link">德州扑克游戏</a>
+                的基本规则、常见场景和决策逻辑进行信息组织，不渲染所谓“必胜技巧”，而是强调理性参与和规则认知。
+            </p>
+            <p>
+                无论你是刚接触德扑的新手，还是希望梳理自己思考框架的业余玩家，这个页面都试图提供一些结构化的视角。
+            </p>
+
+            <h3>亮点速览</h3>
+            <div class="highlight-grid">
+                <div class="highlight-item">
+                    <strong>规则导向</strong>
+                    从手牌组合到下注轮次，用清晰但不冗长的语言解释流程。
+                </div>
+                <div class="highlight-item">
+                    <strong>场景分类</strong>
+                    针对翻前、翻后、河牌等不同阶段给出典型提示，方便对照思考。
+                </div>
+                <div class="highlight-item">
+                    <strong>风险提示</strong>
+                    不回避游戏中的波动与资金管理话题，主张审慎参与。
+                </div>
+                <div class="highlight-item">
+                    <strong>无干扰设计</strong>
+                    页面本身保持轻量，没有弹窗或强制跳转，信息获取直接。
+                </div>
+            </div>
+        </div>
+
+        <!-- 使用建议 + 场景切入 -->
+        <div class="card">
+            <h2>使用建议 · 从快速识别出发</h2>
+            <p>
+                如果你希望快速判断这个网站是否对你有帮助，可以按以下顺序浏览：
+            </p>
+            <p>
+                <strong>①</strong> 先看规则部分是否与你已知的信息冲突或互补；<br>
+                <strong>②</strong> 再阅读场景分析，观察其中提到的决策节点是否贴合你的实战困惑；<br>
+                <strong>③</strong> 最后查看 FAQ 摘要，提前发现常见理解误区。
+            </p>
+            <p>
+                这种浏览方式能让你在几分钟内建立整体印象，而不必通读所有内容。整个站点的信息密度中等，更适合作为参考速查，而非长篇教程。
+            </p>
+
+            <div class="note-box">
+                <p><strong>一点提示：</strong>任何关于<a href="https://portal-dezhou.com" class="inline-link">德州扑克游戏</a>的线上资料都应与实践结合。规则是基础，但实际对局中的心理博弈和概率计算需要自己逐步积累。本站内容不构成任何形式的决策建议或保证。</p>
+            </div>
+        </div>
+
+        <!-- FAQ 摘要 + 可信克制的说明 -->
+        <div class="card">
+            <h2>FAQ 摘要 · 常见问题</h2>
+
+            <div class="tiny-faq">
+                <div class="faq-q">问：这个网站适合完全零基础的人吗？</div>
+                <div class="faq-a">规则部分从基本概念讲起，但更适合已经了解扑克牌型、想系统梳理德扑特有规则的用户。如果完全不熟悉任何扑克变种，建议先了解基础手牌强弱。</div>
+
+                <div class="faq-q">问：有推荐的学习节奏吗？</div>
+                <div class="faq-a">先读一遍规则总览，然后带着具体对局中的疑问去查阅场景分析，不必一次性记下所有内容。反复对照手牌举例会更有收获。</div>
+
+                <div class="faq-q">问：网站内容会更新吗？</div>
+                <div class="faq-a">目前保持静态内容，更新频率较低。但基础规则和常见场景具有稳定性，短期不过时。</div>
+            </div>
+        </div>
+
+        <!-- 可信但克制的访问说明 / 理性参与 -->
+        <div class="card disclaimer">
+            <h2 style="border-bottom-color: #c5cdd6; font-size: 1.3rem;">理性参与 · 有限说明</h2>
+            <p>
+                <strong>portal-dezhou.com</strong> 是一个以信息整理和规则普及为目标的页面。这里不包含任何模拟游戏、实时对局或资金操作。所有内容均基于通用的扑克规则与策略讨论，不鼓励过度投入或冒险行为。
+            </p>
+            <p>
+                如果你正打算在线参与涉及真实筹码的<a href="https://portal-dezhou.com" class="inline-link">德州扑克游戏</a>，请务必确认平台合规性、年龄限制以及自身资金承受能力。本页面无法对第三方平台的行为负责，也不提供任何链接跳转至外部游戏平台。
+            </p>
+            <p style="margin-bottom: 0;">
+                保持清醒，享受思考过程。
+            </p>
+        </div>
+
+        <div class="footer-note">
+            内容仅用于知识交流 · 基于通用规则整理
+        </div>
+
+    </div>
+</body>
+</html>
